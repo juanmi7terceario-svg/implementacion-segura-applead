@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santiago's Barbershop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <div>
+            <p class="tag">Cortes, barba y cuidado facial</p>
+            <h1 aria-label="Bienvenido a Santiago's Barbershop">Santiago's Barbershop</h1>
+            <p class="subtitle">Agenda tu espacio sin complicaciones. Precios vigentes todo diciembre.</p>
+            <a class="cta" href="https://wa.me/50200000000" aria-label="Chatea por WhatsApp">Escríbenos por WhatsApp</a>
+        </div>
+        <div class="prices" aria-label="Lista de servicios y precios">
+            {% for servicio in servicios %}
+            <div class="card">
+                <div class="card-header">
+                    <span class="price">{{ servicio.precio }}</span>
+                    <h2>{{ servicio.nombre }}</h2>
+                </div>
+                <p>{{ servicio.descripcion }}</p>
+                {% if 'Barba' in servicio.nombre %}
+                <small>Puede variar según tipo de barba.</small>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel" aria-label="Agenda diaria">
+            <div class="panel-header">
+                <div>
+                    <p class="tag">Agenda visible</p>
+                    <h2>Horarios para el {{ dia }}</h2>
+                    <p class="subtitle">Toca o selecciona para reservar, cancelar o marcar como cerrado.</p>
+                </div>
+                <form class="date-picker" method="get" action="/">
+                    <label for="dia">Día</label>
+                    <input id="dia" name="dia" type="date" value="{{ dia }}">
+                    <button type="submit">Ver agenda</button>
+                </form>
+            </div>
+
+            {% if mensaje %}
+                <div class="alert success" role="status">{{ mensaje }}</div>
+            {% endif %}
+            {% if error %}
+                <div class="alert error" role="alert">{{ error }}</div>
+            {% endif %}
+
+            <div class="schedule" role="list">
+                {% for slot in horarios %}
+                <article class="slot {{ slot.estado | lower }}" role="listitem">
+                    <div>
+                        <p class="slot-time">{{ slot.hora }}</p>
+                        <p class="slot-status">{{ slot.estado }}</p>
+                        {% if slot.cliente %}
+                        <p class="slot-client">{{ slot.cliente }} — {{ slot.servicio }}</p>
+                        {% endif %}
+                    </div>
+                    <form class="slot-actions" method="post" action="/reserva">
+                        <input type="hidden" name="dia" value="{{ dia }}">
+                        <input type="hidden" name="hora" value="{{ slot.hora }}">
+                        <div class="inputs">
+                            <label>
+                                <span>Nombre</span>
+                                <input name="cliente" type="text" placeholder="Ej. José Miguel" aria-label="Nombre del cliente" value="{{ slot.cliente }}">
+                            </label>
+                            <label>
+                                <span>Servicio</span>
+                                <input name="servicio" type="text" placeholder="Corte + Barba" aria-label="Servicio solicitado" value="{{ slot.servicio }}">
+                            </label>
+                        </div>
+                        <div class="buttons">
+                            <button name="accion" value="reservar" type="submit" {% if slot.estado != 'Disponible' %}disabled{% endif %}>Reservar</button>
+                            <button name="accion" value="cancelar" type="submit" {% if slot.estado == 'Disponible' %}disabled{% endif %}>Cancelar</button>
+                            <button name="accion" value="cerrar" type="submit" class="ghost">Cerrar</button>
+                        </div>
+                    </form>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel tips" aria-label="Ayuda para clientes mayores">
+            <p class="tag">Ayuda rápida</p>
+            <h2>Guía paso a paso</h2>
+            <ol>
+                <li>Elige el día y revisa si hay espacios verdes (disponibles).</li>
+                <li>Escribe tu nombre y servicio y presiona <strong>Reservar</strong>.</li>
+                <li>Si no podrás llegar, presiona <strong>Cancelar</strong> para liberar tu espacio.</li>
+                <li>¿Prefieres hablar? Usa el botón de WhatsApp y te ayudamos.</li>
+            </ol>
+            <p class="subtitle">Botones grandes, alto contraste y compatibilidad con lector de pantalla.</p>
+        </section>
+    </main>
+</body>
+</html>
