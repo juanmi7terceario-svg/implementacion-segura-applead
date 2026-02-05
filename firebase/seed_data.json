@@ -1,0 +1,18 @@
+{
+  "users": [
+    {"uid": "OWNER1_UID", "email": "dueno1@barbershop.com", "displayName": "Dueño Uno", "firstName": "Dueño", "role": "adminOperativo", "themeMode": "system"},
+    {"uid": "OWNER2_UID", "email": "dueno2@barbershop.com", "displayName": "Dueño Dos", "firstName": "Dueño", "role": "adminOperativo", "themeMode": "system"},
+    {"uid": "DEV_UID", "email": "dev@barbershop.com", "displayName": "Desarrollador", "firstName": "Desarrollador", "role": "adminTecnico", "themeMode": "system"}
+  ],
+  "services": [
+    {"id": "corte_cabello", "name": "Corte de cabello", "description": "Corte clásico o moderno.", "imageUrl": "https://images.unsplash.com/photo-1517832606299-7ae9b720a186", "durationMin": 40, "basePrice": 50, "priceMin": 50, "priceMax": 50, "active": true},
+    {"id": "corte_barba", "name": "Corte y barba", "description": "Incluye perfilado de barba.", "imageUrl": "https://images.unsplash.com/photo-1621605815971-fbc98d665033", "durationMin": 40, "basePrice": 70, "priceMin": 65, "priceMax": 90, "active": true},
+    {"id": "corte_mascarilla", "name": "Corte y mascarilla", "description": "Corte + tratamiento facial.", "imageUrl": "https://images.unsplash.com/photo-1585747860715-2ba37e788b70", "durationMin": 40, "basePrice": 60, "priceMin": 60, "priceMax": 60, "active": true},
+    {"id": "cejas_mascarilla", "name": "Cejas y mascarilla", "description": "Diseño de cejas + mascarilla.", "imageUrl": "https://images.unsplash.com/photo-1622287162716-f311baa1a2b8", "durationMin": 40, "basePrice": 60, "priceMin": 60, "priceMax": 60, "active": true}
+  ],
+  "appointments": [
+    {"id": "2026-01-10_08_00", "date": "2026-01-10", "startHour": "08:00", "endHour": "08:40", "durationMin": 40, "status": "available", "clientUid": "", "clientName": "", "clientFirstName": "", "serviceId": "", "serviceName": ""},
+    {"id": "2026-01-10_08_40", "date": "2026-01-10", "startHour": "08:40", "endHour": "09:20", "durationMin": 40, "status": "occupied", "clientUid": "CLIENTE_DEMO_1", "clientName": "Lucas Pérez", "clientFirstName": "Lucas", "serviceId": "corte_cabello", "serviceName": "Corte de cabello"},
+    {"id": "2026-01-10_09_20", "date": "2026-01-10", "startHour": "09:20", "endHour": "10:00", "durationMin": 40, "status": "blocked", "clientUid": "", "clientName": "", "clientFirstName": "", "serviceId": "", "serviceName": ""}
+  ]
+}
